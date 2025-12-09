@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light mode colors */
+  --color-bg-primary: #f0f0f3;
+  --color-bg-secondary: #e4e4e7;
+  --color-card-bg: #f0f0f3;
+  --color-text-primary: #2d3748;
+  --color-text-secondary: #718096;
+  --color-accent-primary: #4299e1;
+  --color-accent-secondary: #ed64a6;
+  --color-success: #48bb78;
+  --color-warning: #ed8936;
+  --color-error: #f56565;
+  --color-shadow-light: rgba(255, 255, 255, 0.8);
+  --color-shadow-dark: rgba(174, 174, 192, 0.4);
+}
+
+:root {
+  /* Light mode */
+  --bg-primary: #f0f0f3;
+  --bg-secondary: #e4e4e7;
+  --card-bg: #f0f0f3;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  --accent-primary: #4299e1;
+  --accent-secondary: #ed64a6;
+  --success: #48bb78;
+  --warning: #ed8936;
+  --error: #f56565;
+  --shadow-light: rgba(255, 255, 255, 0.8);
+  --shadow-dark: rgba(174, 174, 192, 0.4);
+
+  /* Claymorphism shadows - softer, more diffused */
+  --shadow-clay: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  --shadow-clay-sm: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  --shadow-clay-inset: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  --shadow-hover: 12px 12px 20px var(--shadow-dark), -12px -12px 20px var(--shadow-light);
+}
+
+[data-theme="dark"] {
+  /* Dark mode */
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --card-bg: #1a1a2e;
+  --text-primary: #edf2f7;
+  --text-secondary: #a0aec0;
+  --accent-primary: #63b3ed;
+  --accent-secondary: #f687b3;
+  --success: #68d391;
+  --warning: #f6ad55;
+  --error: #fc8181;
+  --shadow-light: rgba(255, 255, 255, 0.05);
+  --shadow-dark: rgba(0, 0, 0, 0.5);
+
+  /* Dark mode claymorphism shadows */
+  --shadow-clay: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  --shadow-clay-sm: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  --shadow-clay-inset: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+  --shadow-hover: 12px 12px 20px var(--shadow-dark), -12px -12px 20px var(--shadow-light);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* タッチ操作に適した最小サイズ */
+button, a, input {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* スクロールをスムーズに */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   Claymorphism Card Styles
+   ======================================== */
+
+.card-clay {
+  background: var(--card-bg);
+  border-radius: 30px;
+  box-shadow: var(--shadow-clay);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.card-clay-sm {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: var(--shadow-clay-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.card-clay-inset {
+  background: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: var(--shadow-clay-inset);
+  backdrop-filter: blur(10px);
+}
+
+/* ========================================
+   Claymorphism Button Styles
+   ======================================== */
+
+.btn-clay {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow-clay-sm);
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-clay:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.btn-clay:active {
+  box-shadow: var(--shadow-clay-inset);
+  transform: translateY(0);
+}
+
+.btn-clay-primary {
+  background: linear-gradient(145deg, #63b3ed, #4299e1);
+  color: #ffffff;
+  box-shadow: 5px 5px 10px rgba(66, 153, 225, 0.3), -5px -5px 10px rgba(99, 179, 237, 0.2);
+}
+
+.btn-clay-primary:hover {
+  background: linear-gradient(145deg, #4299e1, #3182ce);
+  box-shadow: 8px 8px 16px rgba(66, 153, 225, 0.4), -8px -8px 16px rgba(99, 179, 237, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-clay-primary:active {
+  box-shadow: inset 4px 4px 8px rgba(49, 130, 206, 0.5), inset -4px -4px 8px rgba(99, 179, 237, 0.3);
+  transform: translateY(0);
+}
+
+.btn-clay-secondary {
+  background: linear-gradient(145deg, #f6ad55, #ed8936);
+  color: #ffffff;
+  box-shadow: 5px 5px 10px rgba(237, 137, 54, 0.3), -5px -5px 10px rgba(246, 173, 85, 0.2);
+}
+
+.btn-clay-secondary:hover {
+  background: linear-gradient(145deg, #ed8936, #dd6b20);
+  box-shadow: 8px 8px 16px rgba(237, 137, 54, 0.4), -8px -8px 16px rgba(246, 173, 85, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-clay-secondary:active {
+  box-shadow: inset 4px 4px 8px rgba(221, 107, 32, 0.5), inset -4px -4px 8px rgba(246, 173, 85, 0.3);
+  transform: translateY(0);
+}
+
+/* ========================================
+   Claymorphism Input Styles
+   ======================================== */
+
+.input-clay {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow-clay-inset);
+  border: none;
+  padding: 14px 18px;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+
+.input-clay:focus {
+  outline: none;
+  box-shadow: inset 6px 6px 12px var(--shadow-dark),
+              inset -6px -6px 12px var(--shadow-light),
+              0 0 0 3px var(--accent-primary);
+}
+
+.input-clay::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Animation classes */
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.4s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Transition utilities */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   Hover Effects
+   ======================================== */
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ========================================
+   Focus Styles
+   ======================================== */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Small screens */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  .card-clay,
+  .card-clay-sm {
+    border-radius: 20px;
+  }
+
+  .btn-clay,
+  .btn-clay-primary,
+  .btn-clay-secondary {
+    border-radius: 12px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 641px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+/* ========================================
+   Scrollbar Styling
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(145deg, var(--text-secondary), var(--accent-primary));
+  border-radius: 10px;
+  box-shadow: var(--shadow-clay-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(145deg, var(--accent-primary), var(--accent-secondary));
+}
+
+/* ========================================
+   Theme Toggle Button
+   ======================================== */
+
+.theme-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-clay);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggle:hover {
+  box-shadow: var(--shadow-hover);
+  transform: scale(1.05);
+}
+
+.theme-toggle:active {
+  box-shadow: var(--shadow-clay-inset);
+  transform: scale(0.95);
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .glass-effect {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.text-gradient {
+  background: linear-gradient(145deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

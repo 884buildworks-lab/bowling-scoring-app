@@ -1,0 +1,51 @@
+{
+  "name": "bowling-score-tracker",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "keywords": [
+    "bowling",
+    "score",
+    "tracker",
+    "calculator",
+    "sports",
+    "game",
+    "ボウリング",
+    "スコア",
+    "記録",
+    "管理",
+    "統計",
+    "チーム戦",
+    "無料",
+    "オンライン"
+  ],
+  "author": "Bowling Score Tracker",
+  "license": "MIT",
+  "description": "ボウリングのスコアを簡単に記録・管理できる無料Webアプリ。個人・チーム戦対応、統計機能付き。",
+  "dependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "next": "^16.0.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "typescript": "^5.9.3",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
+    "@types/uuid": "^10.0.0",
+    "autoprefixer": "^10.4.22",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.0.7",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17"
+  }
+}
