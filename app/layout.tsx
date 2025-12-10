@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { AppProvider } from "@/contexts/AppContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
@@ -89,6 +90,14 @@ export default function RootLayout({
         />
       </head>
       <body>
+        {/* Google AdSense Script */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4018631256481428"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+
         <ThemeProvider>
           <AppProvider>
             <div className="min-h-screen flex flex-col">

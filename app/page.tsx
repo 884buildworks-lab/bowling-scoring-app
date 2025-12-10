@@ -7,6 +7,7 @@ import Statistics from "@/components/Statistics";
 import TeamManager from "@/components/TeamManager";
 import DataReset from "@/components/DataReset";
 import RuleSettings from "@/components/RuleSettings";
+import AdSense from "@/components/AdSense";
 
 export default function Home() {
   const [view, setView] = useState<"individual" | "team" | "settings">(
@@ -81,12 +82,36 @@ export default function Home() {
             <PlayerList />
             <ScoreInput />
             <Statistics />
+
+            {/* 個人タブ内広告 */}
+            <div className="w-full flex justify-center mt-6" style={{ minWidth: "300px", maxWidth: "100%" }}>
+              <AdSense
+                adSlot="5694054032"
+                adFormat="auto"
+                fullWidthResponsive={true}
+                style={{ display: "block", width: "100%", minHeight: "250px" }}
+              />
+            </div>
           </>
         )}
       </div>
 
       <div role="tabpanel" id="team-panel" aria-labelledby="team-tab" hidden={view !== "team"}>
-        {view === "team" && <TeamManager />}
+        {view === "team" && (
+          <>
+            <TeamManager />
+
+            {/* チームタブ内広告 */}
+            <div className="w-full flex justify-center mt-6" style={{ minWidth: "300px", maxWidth: "100%" }}>
+              <AdSense
+                adSlot="2845489877"
+                adFormat="auto"
+                fullWidthResponsive={true}
+                style={{ display: "block", width: "100%", minHeight: "250px" }}
+              />
+            </div>
+          </>
+        )}
       </div>
 
       <div role="tabpanel" id="settings-panel" aria-labelledby="settings-tab" hidden={view !== "settings"}>
@@ -94,6 +119,16 @@ export default function Home() {
           <div className="space-y-6">
             <RuleSettings />
             <DataReset />
+
+            {/* 設定タブ内広告 */}
+            <div className="w-full flex justify-center" style={{ minWidth: "300px", maxWidth: "100%" }}>
+              <AdSense
+                adSlot="6623992326"
+                adFormat="auto"
+                fullWidthResponsive={true}
+                style={{ display: "block", width: "100%", minHeight: "250px" }}
+              />
+            </div>
           </div>
         )}
       </div>
